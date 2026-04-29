@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 40" fill="none">
+  <defs>
+    <!-- Horizontal gradient for bars (left bright → right deep) -->
+    <linearGradient id="g1" x1="0" y1="0" x2="34" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F4E090"/>
+      <stop offset="1" stop-color="#C09040"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="5" y1="0" x2="29" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EDD47E"/>
+      <stop offset="1" stop-color="#B88A3C"/>
+    </linearGradient>
+    <linearGradient id="g3" x1="11" y1="0" x2="23" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E4C86C"/>
+      <stop offset="1" stop-color="#AE8038"/>
+    </linearGradient>
+    <!-- Stem — slightly richer/deeper gold -->
+    <linearGradient id="gstem" x1="14" y1="23" x2="20" y2="40" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C6A75E"/>
+      <stop offset="1" stop-color="#A8863E"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Bar 1 — widest, brightest (forms the T crossbar) -->
+  <rect x="0" y="0" width="34" height="7" rx="3.5" fill="url(#g1)"/>
+
+  <!-- Bar 2 — medium, stepping inward -->
+  <rect x="5" y="10" width="24" height="6" rx="3" fill="url(#g2)"/>
+
+  <!-- Bar 3 — narrowest, merging into stem (trio complete) -->
+  <rect x="11" y="19" width="12" height="5" rx="2.5" fill="url(#g3)"/>
+
+  <!-- Stem — completing the T letterform -->
+  <rect x="14" y="23" width="6" height="17" rx="2" fill="url(#gstem)"/>
+
+  <!-- Subtle shimmer dot — top-right of bar 1 -->
+  <circle cx="29.5" cy="3.5" r="1.8" fill="#FFFFFF" opacity="0.30"/>
+</svg>

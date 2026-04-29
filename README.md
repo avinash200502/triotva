@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Triotva
 
-## Getting Started
+This is a Next.js app with an API route for contact form email delivery.
 
-First, run the development server:
+## Local Development
+
+1. Copy `.env.example` to `.env.local`.
+2. Fill in your SMTP and contact values.
+3. Start the dev server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Vercel Deployment (Production Ready)
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+### 1) Import the repository into Vercel
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Create a new Vercel project and select this repository.
+- Framework preset should auto-detect as **Next.js**.
+- Build command: `npm run build`
+- Output setting: default for Next.js
 
-## Learn More
+### 2) Configure Environment Variables in Vercel
 
-To learn more about Next.js, take a look at the following resources:
+Set these variables for the Production environment:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `SMTP_HOST`
+- `SMTP_PORT`
+- `SMTP_SECURE`
+- `SMTP_USER`
+- `SMTP_PASS`
+- `SMTP_FROM`
+- `CONTACT_TO`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Use `.env.example` as the key reference for expected values.
 
-## Deploy on Vercel
+### 3) Deploy
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Trigger deployment from Vercel dashboard or by pushing to your production branch.
+- Contact form requests run in a Node.js serverless function (`src/app/api/contact/route.js`).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Notes
+
+- The contact API now validates required environment variables and returns a clear error when configuration is missing.
+- The route is pinned to Node.js runtime and allows up to 30s execution time for SMTP delivery.
