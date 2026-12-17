@@ -1,5 +1,7 @@
 const SITE_URL = "https://www.triotva.com";
 
+// SEO: generates /sitemap.xml with canonical public URLs.
+// Add new public pages here when they are created.
 export default function sitemap() {
   return [
     {

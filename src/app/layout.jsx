@@ -7,20 +7,29 @@ const inter = Inter({
   display: "swap",
 });
 
+// ---------------------------------------------------------------------------
+// SEO: Brand = "Triotva", preferred/canonical domain = https://www.triotva.com
+// (Do not change to non-www or http, so Google gets one consistent signal.)
+// ---------------------------------------------------------------------------
 const SITE_URL = "https://www.triotva.com";
 
 export const metadata = {
+  // SEO: base URL used to resolve canonical / Open Graph URLs
   metadataBase: new URL(SITE_URL),
+  // SEO: homepage title with exact brand spelling
   title: "Triotva | Engineering Digital Excellence",
   description:
     "We design, build, and scale web, mobile, and cloud solutions that power business growth.",
+  // SEO: single canonical URL -> https://www.triotva.com/
   alternates: {
     canonical: "/",
   },
+  // SEO: allow Google to index and follow links (no noindex)
   robots: {
     index: true,
     follow: true,
   },
+  // SEO: Open Graph (og:site_name = Triotva, og:url, og:title)
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -30,6 +39,7 @@ export const metadata = {
     description:
       "Web, mobile, and cloud solutions that power business growth.",
   },
+  // SEO: Twitter/X card metadata
   twitter: {
     card: "summary_large_image",
     title: "Triotva | Engineering Digital Excellence",
@@ -38,6 +48,8 @@ export const metadata = {
   },
 };
 
+// SEO: WebSite structured data (JSON-LD) - tells Google the site name is "Triotva".
+// Only one WebSite schema exists; update it here instead of adding another.
 const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
