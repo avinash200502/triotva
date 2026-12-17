@@ -39,6 +39,16 @@ export const metadata = {
     description:
       "Web, mobile, and cloud solutions that power business growth.",
   },
+  // SEO: favicons. Files live in /public (not src/app) because binary icons in
+  // src/app crash the Turbopack production build on this setup.
+  // /icon.svg is added automatically from src/app/icon.svg.
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.png", type: "image/png", sizes: "192x192" },
+    ],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   // SEO: Twitter/X card metadata
   twitter: {
     card: "summary_large_image",
@@ -58,6 +68,18 @@ const websiteJsonLd = {
   alternateName: "triotva.com",
 };
 
+// SEO: Organization structured data (JSON-LD). Uses only details already on the
+// site (name, URL, tagline, logo, contact email). Do not add a second Organization.
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Triotva",
+  url: SITE_URL + "/",
+  logo: SITE_URL + "/icon.png",
+  description: "Engineering Digital Excellence for Modern Businesses",
+  email: "admin@triotva.com",
+};
+
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={inter.variable}>
@@ -65,6 +87,12 @@ export default function RootLayout({ children }) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationJsonLd),
+          }}
         />
         {children}
       </body>
